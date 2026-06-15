@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Robots vs Humans in Space | IELTS VĂN THẮNG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-body: #f0f4fa; --b2-color: #2c9c6e; --border-light: #e9edf2; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            border-right: 1px solid #e6edf4;
+        }
+        .quiz-section {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9edf2; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        
+        h1 { font-size: 1.8rem; font-weight: 700; color: #0b2b3b; margin-bottom: 0.25rem; display: flex; align-items: center; gap: 12px; }
+        h1 i { color: #2c7da0; }
+        .subtitle { font-size: 0.75rem; font-style: italic; color: #5b7a9a; }
+        .brand-link {
+            display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9;
+            padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.75rem;
+            color: #1f5068; text-decoration: none;
+        }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 0.3rem 0 0.8rem; }
+        .badge-passage { background: #eef2fa; padding: 5px 12px; border-radius: 60px; font-size: 0.7rem; font-weight: 500; color: #2c5a6e; }
+        p { font-size: 0.85rem; line-height: 1.6; color: #1e2f3c; margin-bottom: 1rem; text-align: justify; }
+        .para-with-drop { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1rem; }
+        .para-label { font-weight: 800; font-size: 1rem; background: #eef2f9; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 30px; flex-shrink: 0; color: #1f3e48; }
+        .para-content { flex: 1; }
+        .drop-slot-passage {
+            background: #f8f9fc; border: 2px dashed #b9c4cf; border-radius: 20px;
+            min-width: 200px; max-width: 100%; padding: 6px 12px; font-weight: 500;
+            font-size: 0.7rem; color: #2c5a6e; margin-bottom: 8px; display: inline-block;
+            cursor: pointer; line-height: 1.4;
+        }
+        .drop-slot-passage.drag-over { background: #e0f0e8; border-color: var(--b2-color); }
+        .drop-slot-passage.filled { background: #e6f4ea; border: 2px solid var(--b2-color); color: #1f5e3a; cursor: grab; }
+        
+        .quiz-card { background: white; border-radius: 20px; margin-bottom: 24px; padding: 20px 24px; border: 1px solid #eef2f8; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .section-title { font-size: 1rem; font-weight: 700; color: #0b3b4f; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid #2c9c6e; display: inline-block; }
+        .headings-container { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; background: #fefaf0; padding: 12px; border-radius: 28px; border: 1px solid #ffe1b3; min-height: 70px; }
+        .heading-drag { background: white; border: 2px solid var(--b2-color); border-radius: 40px; padding: 6px 18px; font-weight: 600; font-size: 0.7rem; cursor: grab; user-select: none; display: inline-block; }
+        .heading-drag:active { cursor: grabbing; }
+        .heading-drag.dragging { opacity: 0.4; }
+        
+        .multi-group { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 8px; }
+        .multi-option { display: flex; align-items: flex-start; gap: 12px; background: #f9fbfe; padding: 10px 14px; border-radius: 20px; border: 1px solid #e2e9f0; font-size: 0.78rem; line-height: 1.4; }
+        .multi-option input { width: 18px; height: 18px; margin-top: 2px; cursor: pointer; accent-color: #2c9c6e; flex-shrink: 0; }
+        .multi-option label { font-weight: 500; color: #1e2f3c; cursor: pointer; }
+        .selection-counter { font-size: 0.65rem; color: #c97e00; margin-top: 8px; text-align: right; font-weight: 500; }
+        
+        .summary-text { font-size: 0.8rem; line-height: 1.7; background: #fefefe; padding: 16px; border-radius: 20px; border: 1px solid #eef2f8; margin: 12px 0; }
+        .summary-blank { display: inline-block; width: 130px; margin: 0 4px; vertical-align: middle; }
+        .summary-blank input { width: 100%; padding: 6px 8px; font-size: 0.75rem; border-radius: 40px; border: 1.5px solid #dce5ec; text-align: center; background: white; transition: 0.2s; }
+        .summary-blank input:focus { border-color: #2c9c6e; outline: none; box-shadow: 0 0 0 2px rgba(44,156,110,0.2); }
+        .summary-blank input:disabled { background: #f4f7fb; color: #6c86a3; }
+        
+        .instruction { background: #f0f6fa; padding: 12px 16px; border-radius: 16px; font-size: 0.75rem; color: #2c4e6e; margin-bottom: 20px; line-height: 1.45; border-left: 3px solid #2c9c6e; }
+        .btn-submit { background: #2c7da0; color: white; border: none; padding: 12px 20px; border-radius: 60px; font-weight: 600; font-size: 0.85rem; cursor: pointer; width: 100%; margin-top: 16px; }
+        .btn-submit:hover { background: #1f5e7e; }
+        .btn-submit:disabled { background: #b9cfdf; cursor: not-allowed; }
+        
+        .score-area { background: #ffffff; border-radius: 60px; padding: 8px 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2edf5; }
+        #scoreDisplay { background: #2c9c6e; color: white; padding: 4px 14px; border-radius: 60px; font-weight: 700; }
+        .reset-quiz { background: #f0f4f9; border: 1px solid #d0dee9; color: #2c5a6e; border-radius: 60px; padding: 5px 16px; cursor: pointer; font-size: 0.75rem; }
+        .reset-quiz:hover { background: #e6edf4; }
+        
+        .explanation-box { background: #fef8e7; border-radius: 16px; padding: 12px 16px; font-size: 0.7rem; margin-top: 12px; border-left: 4px solid #f4b942; display: none; line-height: 1.5; }
+        .explanation-box.show { display: block; }
+        .word-detail { background: #fff2df; border-radius: 14px; padding: 5px 10px; margin-top: 8px; font-size: 0.65rem; }
+        .quote { font-style: italic; color: #2c7da0; background: #eef4fc; padding: 2px 6px; border-radius: 12px; display: inline-block; margin: 2px 0; }
+        .toast-msg { position: fixed; bottom: 20px; right: 20px; background: #1e2f3c; color: #ffecb3; padding: 8px 16px; border-radius: 40px; font-size: 0.7rem; z-index: 2000; animation: fadeOut 2s forwards; }
+        @keyframes fadeOut { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+        @media (max-width: 950px) { .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: auto; } body { overflow: auto; height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-rocket"></i> Should space be explored by robots or by humans?</h1>
+            <div class="subtitle">A critical look at the roles of automation and human presence in space exploration.</div>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> IELTS VĂN THẮNG - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 6 paragraphs (A-F)</span>
+            </div>
+        </div>
+        <!-- Paragraphs A-F (identical to original) -->
+        <div class="para-with-drop" id="para-A"><div class="para-label">A</div><div class="para-content"><span class="drop-slot-passage" data-para="14" id="drop-14"></span><p><strong>A.</strong> The advisability of humans participating directly in space travel continues to cause many debates. There is no doubt that the presence of people on board a space vehicle makes its design much more complex and challenging, and produces a large increase in cost, since safety requirements are greatly increased, and the performance of the technology providing necessities for human passengers such as oxygen, food and water must be guaranteed. Moreover, the systems required are bulky and costly, and their complexity increases for long-duration missions. Meanwhile, advances in electronics and computer science allow increasingly complex tasks to be entrusted to robots, and unmanned space probes are becoming lighter, smaller and more convenient.</p></div></div>
+        <div class="para-with-drop" id="para-B"><div class="para-label">B</div><div class="para-content"><span class="drop-slot-passage" data-para="15" id="drop-15"></span><p><strong>B.</strong> However, experience has shown that the idea of humans in space is popular with the public. Humans can also be useful; there are many cases when only direct intervention by an astronaut or cosmonaut can correct the malfunction of an automatic device. Astronauts and cosmonauts have proved that they can adapt to conditions of weightlessness and work in space without encountering too many problems, as was seen in the operations to repair and to upgrade the Hubble Space Telescope. One human characteristic which is particularly precious in space missions, and which so far is lacking in robots, is the ability to perform a great variety of tasks. In addition, robots are not good at reacting to situations they have not been specifically prepared for. This is especially important in the case of deep space missions. While, in the case of the Moon, it is possible for someone on Earth to 'tele-operate' a robotic device such as a probe, as the two-way link time is only a couple of seconds, on Mars the two-way link time is several minutes, so sending instructions from Earth is more difficult.</p></div></div>
+        <div class="para-with-drop" id="para-C"><div class="para-label">C</div><div class="para-content"><span class="drop-slot-passage" data-para="16" id="drop-16"></span><p><strong>C.</strong> Many of the promises of artificial intelligence are still far from being fulfilled. The construction of machines simulating human logical reasoning moves towards ever more distant dates. The more the performance of computers improves, the more we realise how difficult it is to build machines which display logical abilities. In the past it was confidently predicted that we would soon have fully automated factories in which all operations were performed without any human intervention, and forecasts of the complete substitution of workers by robots in many production areas were made. Today, these perspectives are being revised. It seems that all machines, even the smartest ones, must cooperate with humans. Rather than replacing humans, the present need appears to be for an intelligent machine capable of helping a human operator without replacing him or her. The word 'cobot', from 'collaborative robot', has been invented to designate this type of robot.</p></div></div>
+        <div class="para-with-drop" id="para-D"><div class="para-label">D</div><div class="para-content"><span class="drop-slot-passage" data-para="17" id="drop-17"></span><p><strong>D.</strong> A similar trend is also apparent in the field of space exploration. Tasks which were in the past entrusted only to machines are now performed by human beings, sometimes with the aim of using simpler and less costly devices, sometimes to obtain better performance. In many cases, to involve a person in the control loop is a welcome simplification which may lower the cost of a mission without compromising safety. Many operations originally designed to be performed under completely automatic control can be performed more efficiently by astronauts, perhaps helped by their 'cobots'. The human- machine relationship must evolve towards a closer collaboration.</p></div></div>
+        <div class="para-with-drop" id="para-E"><div class="para-label">E</div><div class="para-content"><span class="drop-slot-passage" data-para="18" id="drop-18"></span><p><strong>E.</strong> One way this could happen is by adopting the Mars Outposts approach, proposed by the Planetary Society. This would involve sending a number of robotic research stations to Mars, equipped with permanent communications and navigational systems. They would perform research, and establish the infrastructure needed to prepare future landing sites for the exploration of Mars by humans. It has also been suggested that in the most difficult environments, as on Venus or Jupiter, robots could be controlled by human beings located in spaceships which remain in orbit around the planet. In this case the link time for communication between humans and robots would be far less than it would be from Earth.</p></div></div>
+        <div class="para-with-drop" id="para-F"><div class="para-label">F</div><div class="para-content"><span class="drop-slot-passage" data-para="19" id="drop-19"></span><p><strong>F.</strong> But if space is to be more than a place to build automatic laboratories or set up industrial enterprises in the vicinity of our planet, the presence of humans is essential. They must learn how to voyage through space towards destinations which will be not only scientific bases but also places to live. If space is a frontier, that frontier must see the presence of people. So the aim for humankind in the future will be not just the exploration of space, but its colonisation. The result of exploring and living in space may be a deep change in the views which humankind has of itself. And this process is already underway. The images of Earth taken from the Moon in the Apollo programme have given humankind a new consciousness of its fragility, its smallness, and its unity. These impressions have triggered a realisation of the need to protect and preserve it, for it is the place in the solar system most suitable for us and above all it is the only place we have, at least for now.</p></div></div>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ========== CORRECT ANSWERS ==========
+    const correctMap = { q14: "vi", q15: "iii", q16: "i", q17: "v", q18: "ix", q19: "viii" };
+    const CORRECT_MC_20_21 = ["A", "D"];
+    const SUMMARY_CORRECT = { 22: "infrastructure", 23: "spaceships", 24: "communication", 25: "laboratories", 26: "colonisation" };
+    
+    let user = { q14:"",q15:"",q16:"",q17:"",q18:"",q19:"", mc20_21: [], q22:"",q23:"",q24:"",q25:"",q26:"" };
+    let submitted = false;
+    
+    const headingFullTexts = [
+        { numeral: "i", text: "i Robots on Earth – a re-evaluation" },
+        { numeral: "ii", text: "ii The barriers to cooperation in space exploration" },
+        { numeral: "iii", text: "iii Some limitations of robots in space" },
+        { numeral: "iv", text: "iv Reduced expectations for space exploration" },
+        { numeral: "v", text: "v A general reconsideration of human/robot responsibilities in space" },
+        { numeral: "vi", text: "vi Problems in using humans for space exploration" },
+        { numeral: "vii", text: "vii The danger to humans of intelligent machines" },
+        { numeral: "viii", text: "viii Space settlement and the development of greater self-awareness" },
+        { numeral: "ix", text: "ix Possible examples of cooperation in space" }
+    ];
+    
+    let dragHeadingNumeral = null;
+    function showMessage(text) { let msgDiv = document.createElement('div'); msgDiv.className = 'toast-msg'; msgDiv.innerText = text; document.body.appendChild(msgDiv); setTimeout(() => msgDiv.remove(), 2000); }
+    
+    // Drag & drop handlers (unchanged)
+    function onDragStart(e) {
+        const card = e.target.closest('.heading-drag');
+        if(card) { dragHeadingNumeral = card.getAttribute('data-heading-num'); e.dataTransfer.setData("text/plain", dragHeadingNumeral); card.classList.add('dragging'); return; }
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if(dropSlot && dropSlot.classList.contains('filled')) {
+            const paraId = dropSlot.getAttribute('data-para');
+            const headingNum = user[`q${paraId}`];
+            if(headingNum) { dragHeadingNumeral = headingNum; e.dataTransfer.setData("text/plain", headingNum); e.target.classList.add('dragging'); }
+        }
+    }
+    function onDragEnd(e) { const card = e.target.closest('.heading-drag'); if(card) card.classList.remove('dragging'); const dropSlot = e.target.closest('.drop-slot-passage'); if(dropSlot) dropSlot.classList.remove('dragging'); dragHeadingNumeral = null; }
+    function onDragOver(e) { e.preventDefault(); const dropSlot = e.target.closest('.drop-slot-passage'); if(dropSlot) dropSlot.classList.add('drag-over'); }
+    function onDragLeave(e) { const dropSlot = e.target.closest('.drop-slot-passage'); if(dropSlot) dropSlot.classList.remove('drag-over'); }
+    function onDrop(e) {
+        e.preventDefault();
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if(dropSlot) {
+            dropSlot.classList.remove('drag-over');
+            const newNumeral = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+            if(!newNumeral) return;
+            const paraId = dropSlot.getAttribute('data-para');
+            const oldNumeral = user[`q${paraId}`];
+            if(oldNumeral === newNumeral) return;
+            if(oldNumeral && oldNumeral !== "") addHeadingCardToList(oldNumeral);
+            const draggedCard = document.querySelector(`.heading-drag[data-heading-num="${newNumeral}"]`);
+            if(draggedCard && draggedCard.parentNode) draggedCard.remove();
+            user[`q${paraId}`] = newNumeral;
+            const fullText = headingFullTexts.find(h => h.numeral === newNumeral)?.text || newNumeral;
+            dropSlot.innerHTML = fullText;
+            dropSlot.classList.add('filled');
+            dropSlot.setAttribute('draggable', 'true');
+            return;
+        }
+        const container = e.target.closest('#drag-headings-container');
+        if(container) {
+            const headingNum = dragHeadingNumeral || e.dataTransfer.getData("text/plain");
+            if(!headingNum) return;
+            let paraToClear = null;
+            for(let i=14;i<=19;i++) if(user[`q${i}`] === headingNum) { paraToClear = i; break; }
+            if(paraToClear) {
+                user[`q${paraToClear}`] = "";
+                const slot = document.getElementById(`drop-${paraToClear}`);
+                if(slot) { slot.innerHTML = `<strong>${paraToClear}</strong>`; slot.classList.remove('filled'); slot.setAttribute('draggable', 'false'); }
+                addHeadingCardToList(headingNum);
+            }
+        }
+    }
+    
+    function addHeadingCardToList(numeral) {
+        const container = document.getElementById('drag-headings-container');
+        if(!container) return;
+        if(container.querySelector(`.heading-drag[data-heading-num="${numeral}"]`)) return;
+        const headingData = headingFullTexts.find(h => h.numeral === numeral);
+        if(!headingData) return;
+        const card = document.createElement('div');
+        card.className = 'heading-drag';
+        card.setAttribute('draggable', 'true');
+        card.setAttribute('data-heading-num', numeral);
+        card.textContent = headingData.text;
+        card.addEventListener('dragstart', onDragStart);
+        card.addEventListener('dragend', onDragEnd);
+        container.appendChild(card);
+    }
+    
+    function rebuildHeadingsContainer() {
+        const container = document.getElementById('drag-headings-container');
+        if(!container) return;
+        container.innerHTML = '';
+        const usedNumerals = [];
+        for(let i=14;i<=19;i++) if(user[`q${i}`]) usedNumerals.push(user[`q${i}`]);
+        headingFullTexts.forEach(h => {
+            if(!usedNumerals.includes(h.numeral)) {
+                const card = document.createElement('div');
+                card.className = 'heading-drag';
+                card.setAttribute('draggable', 'true');
+                card.setAttribute('data-heading-num', h.numeral);
+                card.textContent = h.text;
+                card.addEventListener('dragstart', onDragStart);
+                card.addEventListener('dragend', onDragEnd);
+                container.appendChild(card);
+            }
+        });
+    }
+    
+    function setupCheckboxLimit(groupId, maxSelections, userArrayName) {
+        const group = document.getElementById(groupId);
+        if (!group) return;
+        const checkboxes = group.querySelectorAll('input[type="checkbox"]');
+        const updateCounter = () => {
+            const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+            let counterSpan = group.parentNode.querySelector('.selection-counter');
+            if (!counterSpan) { counterSpan = document.createElement('div'); counterSpan.className = 'selection-counter'; group.parentNode.appendChild(counterSpan); }
+            counterSpan.innerText = `✓ ${checked} of ${maxSelections} selected`;
+            counterSpan.style.color = checked === maxSelections ? "#2c9c6e" : "#c97e00";
+        };
+        const handleChange = (e) => {
+            const cb = e.target;
+            const currentChecked = Array.from(checkboxes).filter(c => c.checked).length;
+            if (cb.checked && currentChecked > maxSelections) {
+                cb.checked = false;
+                showMessage(`You can only select ${maxSelections} options for this question.`);
+                const val = cb.value;
+                user[userArrayName] = user[userArrayName].filter(v => v !== val);
+            } else {
+                const val = cb.value;
+                if (cb.checked) { if (!user[userArrayName].includes(val)) user[userArrayName].push(val); }
+                else { user[userArrayName] = user[userArrayName].filter(v => v !== val); }
+            }
+            updateCounter();
+        };
+        checkboxes.forEach(cb => { cb.removeEventListener('change', handleChange); cb.addEventListener('change', handleChange); });
+        updateCounter();
+    }
+    
+    // ------------------- DETAILED EXPLANATIONS -------------------
+    function getDetailedHeadingExplanation(paraNum) {
+        const explanations = {
+            14: "<strong>Paragraph A</strong> discusses the <strong>problems of using humans</strong> in space: increased cost, bulky life-support systems, complexity. The phrase 'presence of people on board makes design much more complex and challenging' directly supports heading <strong>vi 'Problems in using humans for space exploration'</strong>. Other headings (e.g., iii about robot limitations) are not mentioned in A.",
+            15: "<strong>Paragraph B</strong> focuses on robot weaknesses: 'robots are not good at reacting to situations they have not been specifically prepared for' and lack of 'ability to perform a great variety of tasks'. Also the Mars communication delay. This matches heading <strong>iii 'Some limitations of robots in space'</strong>.",
+            16: "<strong>Paragraph C</strong> re‑evaluates past AI predictions: 'fully automated factories' and 'machines simulating human logical reasoning' have not materialised. This is a clear <strong>re‑evaluation of robots on Earth</strong> → heading <strong>i</strong>.",
+            17: "<strong>Paragraph D</strong> argues for a 'closer collaboration' between humans and robots in space, rethinking who does what. 'The human‑machine relationship must evolve towards a closer collaboration' → heading <strong>v 'A general reconsideration of human/robot responsibilities in space'</strong>.",
+            18: "<strong>Paragraph E</strong> gives two concrete examples: Mars Outposts (robots set up infrastructure) and humans in orbiting spaceships controlling robots. This is exactly heading <strong>ix 'Possible examples of cooperation in space'</strong>.",
+            19: "<strong>Paragraph F</strong> discusses space colonisation and how viewing Earth from the Moon changed human self‑awareness. 'Aim ... not just exploration but its colonisation' and 'new consciousness of fragility, smallness, unity' → heading <strong>viii 'Space settlement and the development of greater self-awareness'</strong>."
+        };
+        return explanations[paraNum] || "Refer to passage.";
+    }
+    
+    function getDetailedMCExplanation() {
+        return `<strong>Paragraph C</strong> states two unfulfilled predictions:<br>
+        - <span class="quote">"The construction of machines simulating human logical reasoning moves towards ever more distant dates."</span> → <strong>D (Robots will think like humans)</strong>.<br>
+        - <span class="quote">"In the past it was confidently predicted that we would soon have fully automated factories in which all operations were performed without any human intervention"</span> and <span class="quote">"complete substitution of workers by robots"</span> → <strong>A (Robots will work independently)</strong>.<br>
+        Options B, C, E are either not mentioned (B, E) or are actually happening (C is true of cobots).`;
+    }
+    
+    function getDetailedSummaryExplanation(qNum) {
+        const details = {
+            22: "Paragraph E: 'establish the <strong>infrastructure</strong> needed to prepare future landing sites' → the exact word 'infrastructure'.",
+            23: "Paragraph E: 'human beings located in <strong>spaceships</strong> which remain in orbit' → 'spaceships'.",
+            24: "Paragraph E: 'the link time for <strong>communication</strong> between humans and robots would be far less' → 'communication'.",
+            25: "Paragraph F: 'more than a place to build automatic <strong>laboratories</strong>' → 'laboratories'.",
+            26: "Paragraph F: 'not just the exploration of space, but its <strong>colonisation</strong>' → 'colonisation'."
+        };
+        return details[qNum];
+    }
+    
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if(!container) return;
+        let headingsHtml = `<div class="quiz-card"><div class="section-title">📌 Questions 14–19 (Matching Headings)</div><div style="margin-bottom:8px; font-size:0.7rem;"><i class="fas fa-hand-pointer"></i> Drag headings onto grey slots. Drag from a slot back to list to remove.</div><div class="headings-container" id="drag-headings-container"></div></div>`;
+        
+        const aiOptions = [
+            { letter: "A", text: "Robots will work independently of humans." },
+            { letter: "B", text: "Robots will begin to oppose human interests." },
+            { letter: "C", text: "Robots will be used to help humans perform tasks more efficiently." },
+            { letter: "D", text: "Robots will think in the same way as humans." },
+            { letter: "E", text: "Robots will become too costly to use on space missions." }
+        ];
+        let mcHtml = `<div class="quiz-card"><div class="section-title">🔖 Questions 20 and 21</div>
+        <div class="instruction"><i class="fas fa-info-circle"></i> Choose <strong>TWO</strong> letters, <strong>A-E</strong>.<br>According to the writer, which TWO predictions about artificial intelligence have not yet been fulfilled?</div>
+        <div class="multi-group" id="group-mc2021">`;
+        for (let opt of aiOptions) {
+            const checked = user.mc20_21.includes(opt.letter);
+            mcHtml += `<div class="multi-option"><input type="checkbox" id="chk20_${opt.letter}" value="${opt.letter}" ${checked ? 'checked' : ''} ${submitted ? 'disabled' : ''}><label for="chk20_${opt.letter}"><strong>${opt.letter}</strong> — ${opt.text}</label></div>`;
+        }
+        mcHtml += `</div><div id="exp-mc2021" class="explanation-box"></div></div>`;
+        
+        let summaryHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 22 – 26</div>
+            <div class="instruction"><i class="fas fa-info-circle"></i> Complete the summary below. Choose <strong>ONE WORD ONLY</strong> from the passage for each answer. Write your answers in boxes <strong>22-26</strong>.</div>
+            <div class="summary-text">
+                <strong>Humans in space - the Mars Outposts approach and its implications</strong><br><br>
+                One way of exploring space would be through collaboration between humans and robots. For example, when exploring the planet Mars, robots could be used to set up 
+                <span class="summary-blank"><input type="text" id="inp-22" placeholder="22" ${submitted ? 'disabled' : ''} value="${user.q22}"></span> 
+                and do initial research before humans arrive. In other cases, humans could stay in orbiting 
+                <span class="summary-blank"><input type="text" id="inp-23" placeholder="23" ${submitted ? 'disabled' : ''} value="${user.q23}"></span> 
+                and give orders to robots working on the surface of the planet. This would increase the speed of 
+                <span class="summary-blank"><input type="text" id="inp-24" placeholder="24" ${submitted ? 'disabled' : ''} value="${user.q24}"></span> 
+                with the robots.<br><br>
+                In such ways, robots might be used to work in space in commercial enterprises or 
+                <span class="summary-blank"><input type="text" id="inp-25" placeholder="25" ${submitted ? 'disabled' : ''} value="${user.q25}"></span>. 
+                However, the final aim of humankind may be the 
+                <span class="summary-blank"><input type="text" id="inp-26" placeholder="26" ${submitted ? 'disabled' : ''} value="${user.q26}"></span> 
+                of space and this could in turn change people's attitudes towards Earth.
+            </div>
+            <div id="exp-summary" class="explanation-box"></div>
+        </div>`;
+        
+        container.innerHTML = headingsHtml + mcHtml + summaryHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        rebuildHeadingsContainer();
+        
+        for(let i=14;i<=19;i++) {
+            const slot = document.getElementById(`drop-${i}`);
+            if(slot) {
+                if(user[`q${i}`]) { const fullText = headingFullTexts.find(h => h.numeral === user[`q${i}`])?.text || user[`q${i}`]; slot.innerHTML = fullText; slot.classList.add('filled'); slot.setAttribute('draggable', 'true'); }
+                else { slot.innerHTML = `<strong>${i}</strong>`; slot.classList.remove('filled'); slot.setAttribute('draggable', 'false'); }
+            }
+        }
+        document.querySelectorAll('.drop-slot-passage').forEach(slot => {
+            slot.removeEventListener('dragover', onDragOver); slot.removeEventListener('dragleave', onDragLeave);
+            slot.removeEventListener('drop', onDrop); slot.removeEventListener('dragstart', onDragStart);
+            slot.removeEventListener('dragend', onDragEnd);
+            slot.addEventListener('dragover', onDragOver); slot.addEventListener('dragleave', onDragLeave);
+            slot.addEventListener('drop', onDrop); slot.addEventListener('dragstart', onDragStart);
+            slot.addEventListener('dragend', onDragEnd);
+        });
+        const headingsContainer = document.getElementById('drag-headings-container');
+        if(headingsContainer) { headingsContainer.addEventListener('dragover', (e) => e.preventDefault()); headingsContainer.addEventListener('drop', onDrop); }
+        
+        if(!submitted) {
+            setupCheckboxLimit('group-mc2021', 2, 'mc20_21');
+            for(let i=22;i<=26;i++) { const inp = document.getElementById(`inp-${i}`); if(inp) inp.addEventListener('input', (e) => { user[`q${i}`] = e.target.value.trim().toLowerCase(); }); }
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz);
+        } else { evaluateQuiz(); }
+    }
+    
+    function evaluateQuiz() {
+        submitted = true;
+        let totalScore = 0;
+        // Headings 14-19
+        for(let i=14;i<=19;i++) {
+            const isCorrect = (user[`q${i}`] === correctMap[`q${i}`]);
+            if(isCorrect) totalScore++;
+            const slot = document.getElementById(`drop-${i}`);
+            if(slot) {
+                let expDiv = document.getElementById(`exp-head-${i}`);
+                if(!expDiv) { expDiv = document.createElement('div'); expDiv.id = `exp-head-${i}`; expDiv.className = 'explanation-box'; slot.parentElement?.appendChild(expDiv); }
+                expDiv.innerHTML = `<strong>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your heading: ${user[`q${i}`] || '(none)'} | Correct: ${correctMap[`q${i}`]}<br><br>📖 <strong>Detailed explanation:</strong> ${getDetailedHeadingExplanation(i)}`;
+                expDiv.classList.add('show');
+            }
+        }
+        
+        // MC 20-21
+        const selectedSet = new Set(user.mc20_21);
+        let mcScore = 0;
+        for(let letter of selectedSet) if(CORRECT_MC_20_21.includes(letter)) mcScore++;
+        totalScore += mcScore;
+        const mcExpDiv = document.getElementById('exp-mc2021');
+        if(mcExpDiv) {
+            let userLetters = user.mc20_21.length ? user.mc20_21.join(', ') : 'none';
+            mcExpDiv.innerHTML = `<strong>Score: ${mcScore}/2</strong><br>Your selections: ${userLetters} | Correct answers: A and D (any order).<br><br>📖 ${getDetailedMCExplanation()}`;
+            mcExpDiv.classList.add('show');
+        }
+        
+        // Summary 22-26
+        let summaryScore = 0;
+        let summaryExpl = `<strong>📋 Summary (22-26) results:</strong><br>`;
+        for(let i=22;i<=26;i++) {
+            const userAns = user[`q${i}`]?.trim().toLowerCase() || "";
+            const correctAns = SUMMARY_CORRECT[i].toLowerCase();
+            const isCorrect = (userAns === correctAns);
+            if(isCorrect) summaryScore++;
+            summaryExpl += `<div>${i}. Your word: "${userAns || 'blank'}" → ${isCorrect ? '✓ Correct' : '✗ Incorrect'} (Correct: ${SUMMARY_CORRECT[i]})</div>`;
+            summaryExpl += `<div class="word-detail">📖 <strong>Detailed explanation:</strong> ${getDetailedSummaryExplanation(i)}</div>`;
+        }
+        totalScore += summaryScore;
+        const summaryExpDiv = document.getElementById('exp-summary');
+        if(summaryExpDiv) { summaryExpDiv.innerHTML = summaryExpl; summaryExpDiv.classList.add('show'); }
+        
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / 13`;
+        document.querySelectorAll('input, select, button').forEach(el => { if(el.id !== 'resetQuizBtn') el.disabled = true; });
+        const sb = document.getElementById('submitBtn'); if(sb) sb.disabled = true;
+        document.querySelectorAll('.heading-drag').forEach(el => el.setAttribute('draggable', 'false'));
+    }
+    
+    function resetAll() {
+        submitted = false;
+        user = { q14:"",q15:"",q16:"",q17:"",q18:"",q19:"", mc20_21: [], q22:"",q23:"",q24:"",q25:"",q26:"" };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+    
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
